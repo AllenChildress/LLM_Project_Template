@@ -13,6 +13,7 @@ Durable scars. Prefer **short rules** over novels.
 - **One-folder lock (2026-08-17) is superseded** for a **second writer**. One writer, short task still stays in the primary folder.
 - **Database changes are single-threaded.** Copied `.env` points every worktree at the same database. Before DDL / migrations: `git worktree list` — this session must be the only topic worktree. If another exists, stop. Idle leftover folders still count until removed.
 - **Finish pass.** `grok worktree list`, `git worktree list`, `git branch -vv`. A branch with no worktree and no open PR is trash.
+- **Headless `dontAsk` refusals are often command shape.** A chained `Set-Location …; git …` or an unexpected flag form is refused even when the git command itself is allowed. Launch with the working directory set to the worktree and run one command per shell call. [Grok_Build_Sandbox.md](Grok_Build_Sandbox.md) § Operational pitfalls.
 
 ## Tests (portable)
 

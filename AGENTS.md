@@ -18,6 +18,7 @@ Portable entry point. **Copy into each app** and replace the architecture paragr
 | When | Open |
 |------|------|
 | Process / commits / PRs | [docs/PROCESS.md](docs/PROCESS.md) |
+| Launching a headless Grok Build run | [docs/Grok_Build_Sandbox.md](docs/Grok_Build_Sandbox.md) |
 | Judgment / leave it better | [docs/Taste.md](docs/Taste.md) |
 | Style / errors / size | [docs/Coding_Standards.md](docs/Coding_Standards.md) |
 | Backlog | [docs/ToDo.md](docs/ToDo.md) |
