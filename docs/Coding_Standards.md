@@ -529,6 +529,19 @@ The paint / mouse thread never runs date searches, hole scans, or store/SQL. It 
 
 A database change stays in the model. The UI keeps the same bundle.
 
+### No IO in paint or per-frame UI callbacks (Allen lock)
+
+OS queries, registry reads, system-preference probes, disk reads, and stylesheet or config file loads are all **IO**. They are often faster than a database query, but they are still IO. They must never run inside `paint()`, render loops, or per-frame / per-cell UI callbacks — including helpers those paths call.
+
+This matters most for **relative singletons**, such as the OS light/dark theme or system display settings. Read the value **once** at startup into a cached singleton, module-level constant, or global. Update that cache **only** in response to an OS or app change event or signal (a system theme-change notification, or an explicit user preference toggle). When the cache changes, refresh the windows that depend on it from the cached value.
+
+| Do | Don't |
+|----|--------|
+| Read theme, display, and other OS preferences **once** at startup into a cached singleton | Probe the OS, registry, disk, or a stylesheet/config file from `paint()`, a render loop, or a per-cell callback |
+| Update the cache **only** on a change event or signal, then refresh dependent windows from that cache | Re-read a singleton on every frame or every cell because the lookup looks cheap |
+
+**Why:** Paint runs constantly, so even a cheap lookup repeated per cell or per frame adds up to UI hitches, and a singleton has no reason to be re-read until something actually changes it.
+
 
 ### Attention chrome (user needs to look here)
 

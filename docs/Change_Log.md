@@ -44,6 +44,13 @@ Newest real UI steps, oldest last. Same image may also appear on the dated **Sho
 
 ## Entries (newest first)
 
+### 2026-12-24 — No IO in paint or per-frame UI callbacks
+
+- **Files:** `docs/Coding_Standards.md`, `docs/Change_Log.md`
+- **Why:** OS queries, registry reads, system-preference probes, disk reads, and stylesheet/config loads look cheaper than a database query, so they get treated as free and then run inside paint and per-frame UI callbacks.
+- **What:** Coding_Standards § UI thread vs data (MVC) adds **No IO in paint or per-frame UI callbacks**: those probes are IO and must not run in `paint()`, render loops, or per-frame / per-cell callbacks (including helpers those paths call). Relative singletons such as OS theme or display settings are read once at startup into a cached value and updated only on a change event or signal.
+- **Benefit:** Improve maintainability / Performance increase
+
 ### 2026-12-24 — Headless Grok Build sandbox guide
 
 - **Files:** `docs/Grok_Build_Sandbox.md`, `docs/PROCESS.md`, `docs/Lessons_Learned.md`, `AGENTS.md`, `README.md`, `docs/Change_Log.md`
