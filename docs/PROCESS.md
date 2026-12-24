@@ -330,6 +330,8 @@ If the checkout has unique commits to keep: `git rebase main` in that folder (no
 
 Agent checklist: root [AGENTS.md](../AGENTS.md) § Parallel Session Rules.
 
+**Headless runs:** a Grok Build run launched unattended (`grok -p` / `--prompt-file`) uses `--permission-mode dontAsk` with scoped `--allow` / `--deny` rules in its own worktree. Rules, launcher template, and pitfalls: [Grok_Build_Sandbox.md](Grok_Build_Sandbox.md).
+
 ## PR flow
 
 Allen lock **2026-10-27**. For the assistant that opens and lands pull requests. PRs left open while newer merges land go stale and conflict.

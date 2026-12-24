@@ -44,6 +44,13 @@ Newest real UI steps, oldest last. Same image may also appear on the dated **Sho
 
 ## Entries (newest first)
 
+### 2026-12-24 — Headless Grok Build sandbox guide
+
+- **Files:** `docs/Grok_Build_Sandbox.md`, `docs/PROCESS.md`, `docs/Lessons_Learned.md`, `AGENTS.md`, `README.md`, `docs/Change_Log.md`
+- **Why:** Unattended headless Grok Build runs were launched with permission rules that lived only in per-run launcher scripts, and runs kept stopping on permission refusals caused by command shape (chained `Set-Location …; git …`, unexpected flag forms) or printed misleading database password warnings in worktrees that have no `.env`.
+- **What:** New project-neutral guide: replace `--always-approve` with `--permission-mode dontAsk`, `--disable-web-search`, and a turn or time limit; run in a dedicated worktree whose launcher working directory is that worktree; scoped `--allow` rules for the worktree, brief, and non-destructive git / `gh` / test commands; explicit `--deny` rules for secrets, credential databases, personal and cloud folders, the main checkout, and destructive or privileged commands; pitfalls and a PowerShell launcher template with placeholders. PROCESS § Parallel sessions, Lessons_Learned, AGENTS, and README point to it.
+- **Benefit:** Security / Improve code hygiene / documentation
+
 ### 2026-11-20 00:38 CST — Portable reliability rules in Coding_Standards
 
 - **Files:** `docs/Coding_Standards.md`, `docs/Lessons_Learned.md`, `docs/Change_Log.md`

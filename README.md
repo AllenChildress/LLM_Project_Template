@@ -80,6 +80,7 @@ LLM_Project_Template/
   .vscode/extensions.json   # recommended extensions
   docs/
     PROCESS.md              # how work is done
+    Grok_Build_Sandbox.md   # headless Grok Build permissions: dontAsk + scoped allow/deny
     Coding_Standards.md     # style, errors, **500-line hard cap**
     Change_Log.md           # user-visible history template
     Glossary.md             # shared vocabulary + common libraries
